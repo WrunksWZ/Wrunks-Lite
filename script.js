@@ -4,7 +4,7 @@ function descargarApp() {
     
     // ⚠️ PEGA AQUÍ EL ENLACE DE TU GITHUB RELEASES ⚠️
     // Ejemplo: "https://github.com/WrunksWZ/Wrunks-Lite/releases/download/v1.0/WRUNKS_LITE.zip"
-    const url = "PEGA_AQUI_EL_ENLACE_DE_TU_RELEASE";
+    const url = "https://www.mediafire.com/file/87kdzesp9acgio1/WRUNKS_LITE.zip/file";
     
     status.innerHTML = "Iniciando descarga... El archivo pesa 500 MB.";
     btn.innerHTML = "⏳ DESCARGANDO...";
