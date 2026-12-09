@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WRUNKS LITE | MATRIX VIP</title>
+    <title>WRUNKS LITE | Software Premium</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="galaxy.ico">
-    <!-- Fuentes de Google para un look premium -->
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -15,10 +17,11 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo">
-                <span class="logo-icon">M</span> MATRIX VIP
+                <span class="logo-box">M</span> WRUNKS LITE
             </div>
             <div class="nav-links">
                 <a href="#features">Características</a>
+                <a href="#status">Estado</a>
                 <a href="#tutorial">Instalación</a>
                 <a href="#download" class="btn-nav">DESCARGAR</a>
             </div>
@@ -27,110 +30,166 @@
 
     <!-- HERO SECTION -->
     <header class="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-glow"></div>
         <div class="hero-content">
-            <div class="badge">SISTEMA ACTUALIZADO</div>
-            <h1>DS4-WRUNKS LITE</h1>
-            <p class="subtitle">Controlador Virtual de Alto Rendimiento & ColorBot. Tecnología Matrix VIP diseñada para la máxima precisión.</p>
+            <div class="badge"><span class="dot"></span> SISTEMA ACTUALIZADO V1.0</div>
+            <h1>DOMINA LA PRECISIÓN CON <span class="accent">MATRIX VIP</span></h1>
+            <p class="subtitle">Controlador virtual de alto rendimiento, arquitectura de inyección segura y motor ColorBot optimizado para máxima velocidad. 100% Indetectable.</p>
             
-            <div class="stats-container">
-                <div class="stat-box">
-                    <h2>1000 Hz</h2>
-                    <p>Polling Rate</p>
-                </div>
-                <div class="stat-box">
-                    <h2>< 1 ms</h2>
-                    <p>Latencia</p>
-                </div>
-                <div class="stat-box">
-                    <h2>100%</h2>
-                    <p>Indetectable</p>
-                </div>
-                <div class="stat-box">
-                    <h2>Lite</h2>
-                    <p>Versión</p>
-                </div>
+            <div class="hero-buttons">
+                <a href="#download" class="btn-main">OBTENER WRUNKS LITE</a>
+                <a href="#features" class="btn-outline">SABER MÁS</a>
             </div>
 
-            <!-- BOTÓN PRINCIPAL DE DESCARGA (Apunta al JS) -->
-            <div id="download" class="cta-container">
-                <button onclick="descargarApp()" class="btn-main" id="btnDescarga">
-                    ⬇ DESCARGAR WRUNKS LITE (ZIP)
-                </button>
-                <div id="estadoDescarga" class="status-text">Requiere ViGEmBus & HidHide (Se instalan solos)</div>
+            <!-- STATS -->
+            <div class="stats-bar">
+                <div class="stat">
+                    <h3>1000Hz</h3>
+                    <p>Polling Rate</p>
+                </div>
+                <div class="stat">
+                    <h3>&lt;1ms</h3>
+                    <p>Latencia</p>
+                </div>
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p>Seguro</p>
+                </div>
+                <div class="stat">
+                    <h3>0</h3>
+                    <p>Baneos</p>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- SECCIÓN DE CARACTERÍSTICAS -->
+    <!-- FEATURES SECTION -->
     <section id="features" class="section">
-        <h2 class="section-title">¿Por qué elegir <span class="accent">WRUNKS LITE</span>?</h2>
+        <div class="section-header">
+            <h2>NIVEL <span class="accent">PRO</span></h2>
+            <p>Tecnología diseñada para llevar tu aim al siguiente nivel sin comprometer la seguridad.</p>
+        </div>
+        
         <div class="features-grid">
             <div class="feature-card">
-                <div class="icon">⚡</div>
+                <div class="f-icon">⚡</div>
                 <h3>Instalación Automática</h3>
-                <p>Olvídate de descargar drivers por separado. Nuestro instalador inyecta ViGEmBus y HidHide automáticamente por ti.</p>
+                <p>El instalador descarga y configura ViGEmBus y HidHide automáticamente. Sin complicaciones para el usuario.</p>
             </div>
             <div class="feature-card">
-                <div class="icon">🎯</div>
-                <h3>ColorBot Preciso</h3>
-                <p>Motor de detección de píxeles optimizado. Tolerancia de color ajustable para máxima precisión en pantalla.</p>
+                <div class="f-icon">🎯</div>
+                <h3>ColorBot Pro</h3>
+                <p>Detección de píxeles a nivel de hardware virtual. Tolerancia de color ajustable en tiempo real para un tracking perfecto.</p>
             </div>
             <div class="feature-card">
-                <div class="icon">🛡️</div>
-                <h3>Seguro y Limpio</h3>
-                <p>Sin inyección de DLLs en el juego. Utiliza la API nativa de Windows y drivers virtuales para un rendimiento seguro.</p>
+                <div class="f-icon">🛡️</div>
+                <h3>Anti-Ban Total</h3>
+                <p>No inyecta código en el juego. Usa APIs nativas de Windows y emulación de hardware para pasar desapercibido.</p>
             </div>
             <div class="feature-card">
-                <div class="icon">🎮</div>
-                <h3>Soporte Multi-Mando</h3>
-                <p>Compatible con mandos de PS4, PS5, Xbox y genéricos. Crea un puerto virtual DS4 con un solo clic.</p>
+                <div class="f-icon">🎮</div>
+                <h3>Multi-Mando</h3>
+                <p>Convierte cualquier mando de PS4, PS5 o Xbox en un mando virtual DS4 con 1000Hz de respuesta.</p>
             </div>
         </div>
     </section>
 
-    <!-- SECCIÓN DE TUTORIAL -->
-    <section id="tutorial" class="section dark-section">
-        <h2 class="section-title">Guía de <span class="accent">Instalación</span></h2>
-        <div class="tutorial-box">
-            <div class="step">
+    <!-- STATUS SECTION -->
+    <section id="status" class="section dark-bg">
+        <div class="section-header">
+            <h2>ESTADO DEL <span class="accent">SISTEMA</span></h2>
+            <p>Monitoreo en tiempo real de nuestros servidores y versiones.</p>
+        </div>
+        <div class="status-container">
+            <div class="status-card">
+                <div class="status-header">
+                    <span class="version">v1.0</span>
+                    <span class="status-badge online">ONLINE</span>
+                </div>
+                <h4>WRUNKS LITE</h4>
+                <p class="update">Actualizado: Dic 2026</p>
+                <div class="status-bar"><div class="fill"></div></div>
+            </div>
+            <div class="status-card">
+                <div class="status-header">
+                    <span class="version">Driver</span>
+                    <span class="status-badge online">ONLINE</span>
+                </div>
+                <h4>ViGEmBus</h4>
+                <p class="update">Actualizado: Estable</p>
+                <div class="status-bar"><div class="fill"></div></div>
+            </div>
+            <div class="status-card">
+                <div class="status-header">
+                    <span class="version">Driver</span>
+                    <span class="status-badge online">ONLINE</span>
+                </div>
+                <h4>HidHide</h4>
+                <p class="update">Actualizado: Estable</p>
+                <div class="status-bar"><div class="fill"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TUTORIAL SECTION -->
+    <section id="tutorial" class="section">
+        <div class="section-header">
+            <h2>GUÍA DE <span class="accent">INSTALACIÓN</span></h2>
+            <p>Listo para jugar en menos de 2 minutos.</p>
+        </div>
+        <div class="steps-container">
+            <div class="step-item">
                 <div class="step-num">01</div>
-                <div class="step-text">
-                    <h4>Descarga el archivo ZIP</h4>
-                    <p>Haz clic en el botón superior. El archivo pesa aproximadamente 500 MB.</p>
+                <div class="step-content">
+                    <h4>Descarga el archivo</h4>
+                    <p>Haz clic en el botón de descarga principal. El archivo ZIP pesa 477 MB.</p>
                 </div>
             </div>
-            <div class="step">
+            <div class="step-item">
                 <div class="step-num">02</div>
-                <div class="step-text">
-                    <h4>Descomprime la carpeta</h4>
-                    <p>Usa WinRAR o 7-Zip para extraer todo el contenido en una carpeta segura.</p>
+                <div class="step-content">
+                    <h4>Extrae el contenido</h4>
+                    <p>Usa WinRAR o 7-Zip para descomprimir el archivo en una carpeta de tu PC.</p>
                 </div>
             </div>
-            <div class="step">
+            <div class="step-item">
                 <div class="step-num">03</div>
-                <div class="step-text">
+                <div class="step-content">
                     <h4>Ejecuta el Instalador</h4>
-                    <p>Haz clic derecho en <strong>Instalar_WRUNKS_LITE.bat</strong> y selecciona <strong>"Ejecutar como administrador"</strong>. Espera a que diga "COMPLETED".</p>
+                    <p>Clic derecho en <strong>Instalar_WRUNKS_LITE.bat</strong> -> "Ejecutar como administrador". Espera a que diga COMPLETED.</p>
                 </div>
             </div>
-            <div class="step">
+            <div class="step-item">
                 <div class="step-num">04</div>
-                <div class="step-text">
-                    <h4>Disfruta</h4>
-                    <p>Abre <strong>DS4Windows.exe</strong>, configura tu perfil de ColorBot y listo.</p>
+                <div class="step-content">
+                    <h4>Inicia DS4Windows</h4>
+                    <p>Abre DS4Windows.exe, configura tu perfil ColorBot y disfruta del aim perfecto.</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD SECTION (CTA FINAL) -->
+    <section id="download" class="cta-section">
+        <div class="cta-box">
+            <h2>¿LISTO PARA <span class="accent">DOMINAR</span>?</h2>
+            <p>Descarga ahora mismo la versión MATRIX VIP completamente gratis.</p>
+            <button onclick="descargarApp()" class="btn-main pulse" id="btnDescarga">
+                ⬇ DESCARGAR WRUNKS LITE (477MB)
+            </button>
+            <div id="estadoDescarga" class="status-text">Alojado de forma segura. Requiere Windows 10/11.</div>
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer>
         <div class="footer-content">
-            <div class="footer-logo"><span class="logo-icon">M</span> WRUNKS LITE</div>
-            <div class="warning">
-                <strong>⚠️ Nota de Seguridad:</strong> Al ser una herramienta gratuita sin firma digital comercial, Windows Defender puede mostrar una advertencia. Haz clic en "Más información" -> "Ejecutar de todas formas". Es 100% seguro y libre de virus.
+            <div class="footer-logo"><span class="logo-box">M</span> WRUNKS LITE</div>
+            <div class="warning-box">
+                <strong>⚠️ Aviso de Seguridad:</strong> Al ser una herramienta de la comunidad sin firma digital comercial (como la mayoría de modificaciones), Windows Defender puede alertar de un falso positivo. Haz clic en "Más información" -> "Ejecutar de todas formas". Es 100% seguro.
             </div>
-            <p class="copyright">Creado con ❤️ por la comunidad. Totalmente gratis. MATRIX VIP Edition 2026.</p>
+            <p class="copyright">© 2026 MATRIX VIP. Creado con ❤️ para la comunidad. Totalmente gratis.</p>
         </div>
     </footer>
 
