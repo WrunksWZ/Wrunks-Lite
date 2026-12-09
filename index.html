@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WRUNKS LITE | DS4 ULTIMATE LITE — Edición Premium</title>
+    <meta name="description" content="DS4 Ultimate Lite — Detección por color de alto rendimiento y emulación de hardware fluida para tu control. Versión v2.4.1 disponible.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           VARIABLES Y RESET — Paleta estricta premium
+           ============================================================ */
+        :root {
+            --bg: #050505;
+            --panel: rgba(15, 15, 15, 0.65);
+            --accent: #E50924;
+            --accent-glow: rgba(229, 9, 36, 0.45);
+            --text-main: #FAFAFA;
+            --text-muted: #A3A3A3;
+            --border: rgba(255, 255, 255, 0.10);
+            --font-main: 'Inter', sans-serif;
+            --font-title: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ============================================================
+           FONDO GRID — Animación infinita muy lenta
+           ============================================================ */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(circle at center, black 25%, transparent 75%);
+            -webkit-mask-image: radial-gradient(circle at center, black 25%, transparent 75%);
+            animation: gridMove 60s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
+
+        /* Resplandor rojo ambiental */
+        .glow-bg {
+            position: fixed;
+            top: -15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90vw;
+            height: 90vw;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 55%);
+            filter: blur(110px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.35;
+            animation: pulseGlow 10s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.25; transform: translateX(-50%) scale(0.9); }
+            100% { opacity: 0.5; transform: translateX(-50%) scale(1.15); }
+        }
+
+        /* ============================================================
+           NAVEGACIÓN — Se oscurece al hacer scroll
+           ============================================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: rgba(5, 5, 5, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: background 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(5, 5, 5, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+        }
+
+        .logo span {
+            background: var(--accent);
+            color: white;
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-weight: 900;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+            z-index: 1001;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn-download {
+            background: var(--accent);
+            color: white;
+            padding: 12px 26px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            z-index: 1001;
+        }
+
+        .btn-download:hover {
+            background: #FF263F;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px var(--accent-glow);
+        }
+
+        /* Botón descarga con efecto Shine (destello al pasar el ratón) */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.35) 50%,
+                transparent 100%
+            );
+            transform: skewX(-25deg);
+            transition: none;
+        }
+
+        .btn-shine:hover::after {
+            left: 140%;
+            transition: left 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* ============================================================
+           HERO SECTION — Mujer galaxia + texto
+           ============================================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px 80px;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* Badges hero */
+        .hero-badges {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 26px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-main);
+            padding: 7px 14px;
+            border-radius: 6px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Badge parpadeante v2.4.1 DISPONIBLE */
+        .badge-blink {
+            color: var(--accent);
+            border-color: rgba(229, 9, 36, 0.35);
+            animation: blinkBadge 1.6s infinite alternate;
+        }
+
+        .badge-blink i {
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .badge i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22C55E;
+            box-shadow: 0 0 8px #22C55E;
+        }
+
+        @keyframes blinkBadge {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .hero-text h1 {
+            font-family: var(--font-title);
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: 1.05;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 42px;
+        }
+
+        /* Botón descarga hero */
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .hero-actions .btn-download {
+            padding: 18px 44px;
+            font-size: 1.1rem;
+            min-width: 240px;
+            text-align: center;
+        }
+
+        /* Imagen mujer galaxia — Parallax suave */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .galaxy-image {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            border-radius: 24px;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.85), 0 0 60px var(--accent-glow);
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 25px rgba(229, 9, 36, 0.35));
+            transition: transform 0.1s ease-out;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            animation: spinSlow 24s linear infinite;
+            opacity: 0.35;
+        }
+
+        @keyframes spinSlow {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ============================================================
+           PROTOCOLO — Fondo matrix + terminal simulación código
+           ============================================================ */
+        .matrix-section {
+            padding: 110px 40px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(229, 9, 36, 0.03) 0%, transparent 70%);
+        }
+
+        .matrix-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('matrix_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.28;
+            z-index: 0;
+            filter: contrast(1.4) saturate(0.9);
+            mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+        }
+
+        .matrix-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(5,5,5,0.35) 0%, rgba(5,5,5,0.95) 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .matrix-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            scroll-reveal: true;
+        }
+
+        .matrix-content h2 {
+            font-family: var(--font-title);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .matrix-content p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 42px;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Terminal simulación código en tiempo real */
+        .terminal-box {
+            position: relative;
+            background: #0a0a0a;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+            max-width: 820px;
+            margin: 0 auto;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7);
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+        .dot.red   { background: #ff5f56; box-shadow: 0 0 8px #ff5f56; }
+        .dot.yellow{ background: #ffbd2e; box-shadow: 0 0 8px #ffbd2e; }
+        .dot.green { background: #27c93f; box-shadow: 0 0 8px #27c93f; }
+
+        .terminal-title {
+            font-size: 0.82rem;
+            font-family: var(--font-title);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-left: auto;
+        }
+
+        .terminal-body {
+            font-family: 'Courier New', monospace;
+            font-size: 0.92rem;
+            line-height: 1.9;
+            color: #C9D1D9;
+        }
+
+        .terminal-line {
+            white-space: pre-wrap;
+            margin-bottom: 6px;
+            opacity: 0;
+            animation: lineFade 0.5s forwards;
+        }
+
+        .terminal-line.accent { color: var(--accent); }
+        .terminal-line.green { color: #3FE0B0; }
+
+        @keyframes lineFade {
+            to { opacity: 1; }
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 9px;
+            height: 1.3em;
+            background: var(--accent);
+            animation: blinkCursor 1s infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        /* ============================================================
+           FEATURES — Grid de 4 tarjetas con iconos SVG
+           ============================================================ */
+        .features {
+            padding: 120px 40px;
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(229, 9, 36, 0.08) 0%, transparent 60%);
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        .features-grid-container {
+            max-width: 1250px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+            scroll-reveal: true;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-title);
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 14px;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 44px 34px;
+            border-radius: 18px;
+            backdrop-filter: blur(16px);
+            transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            scroll-reveal: true;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            padding: 1px;
+            background: linear-gradient(90deg, var(--accent), transparent 70%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            pointer-events: none;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(229, 9, 36, 0.18);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(229, 9, 36, 0.12);
+            border: 1px solid rgba(229, 9, 36, 0.25);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--accent);
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 0 24px var(--accent-glow);
+            transform: rotate(-6deg) scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-family: var(--font-title);
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+           STATS — Contador animado (scroll reveal)
+           ============================================================ */
+        .stats-section {
+            padding: 90px 40px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            scroll-reveal: true;
+        }
+
+        .stat-number {
+            font-family: var(--font-title);
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================================
+           CTA FINAL — Inmenso, gradiente a rojo, botón ancho completo
+           ============================================================ */
+        .cta {
+            padding: 140px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(229, 9, 36, 0.06) 100%);
+            z-index: 0;
+        }
+
+        .cta-box {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, rgba(229, 9, 36, 0.15), rgba(229, 9, 36, 0.02));
+            border: 1px solid var(--accent);
+            border-radius: 28px;
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            backdrop-filter: blur(32px);
+            box-shadow: 0 40px 120px rgba(229, 9, 36, 0.15);
+            scroll-reveal: true;
+        }
+
+        .cta-box h2 {
+            font-family: var(--font-title);
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            margin-bottom: 18px;
+            line-height: 1.15;
+        }
+
+        .cta-box p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 48px;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-huge {
+            background: var(--accent);
+            color: white;
+            padding: 24px 72px;
+            font-size: 1.35rem;
+            font-weight: 900;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            box-shadow: 0 0 50px var(--accent-glow);
+            width: 100%;
+            max-width: 420px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-huge:hover {
+            background: #FF263F;
+            transform: scale(1.03);
+            box-shadow: 0 0 70px var(--accent-glow);
+        }
+
+        /* ============================================================
+           TOAST — Notificación flotante
+           ============================================================ */
+        .toast-container {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: rgba(10, 10, 10, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-left: 4px solid var(--accent);
+            color: var(--text-main);
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+            min-width: 300px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(16px);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            pointer-events: auto;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        footer {
+            text-align: center;
+            padding: 56px 40px 32px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer p:first-of-type {
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* ============================================================
+           SCROLL REVEAL UTILITY
+           ============================================================ */
+        [scroll-reveal] {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        [scroll-reveal].revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 960px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-text {
+                order: 2;
+            }
+
+            .hero-visual {
+                order: 1;
+            }
+
+            .hero-text h1 {
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-badges {
+                justify-content: center;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-actions .btn-download {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .galaxy-image {
+                max-width: 360px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            nav {
+                padding: 0 24px;
+            }
+
+            .matrix-section {
+                padding: 90px 24px;
+            }
+
+            .terminal-box {
+                padding: 24px;
+            }
+
+            .features {
+                padding: 90px 24px;
+            }
+
+            .cta {
+                padding: 100px 24px;
+            }
+
+            .cta-box {
+                padding: 60px 28px;
+            }
+
+            .btn-huge {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .stats-grid {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                padding: 80px 24px 60px;
+            }
+
+            .hero-text h1 {
+                font-size: clamp(2.2rem, 9vw, 4rem);
+            }
+
+            .matrix-content h2 {
+                font-size: clamp(1.8rem, 6vw, 2.6rem);
+            }
+
+            .cta-box h2 {
+                font-size: clamp(1.9rem, 6vw, 2.8rem);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo grid animado -->
+    <div class="grid-bg"></div>
+    <!-- Resplandor ambiental -->
+    <div class="glow-bg"></div>
+
+    <!-- NAVEGACIÓN -->
+    <nav id="main-nav">
+        <div class="logo"><span>W</span> WRUNKS LITE</div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#protocolo">Protocolo</a>
+            <a href="#features">Características</a>
+            <a href="#cta">Descargar</a>
+        </div>
+        <button class="btn-download btn-shine" onclick="triggerDownload()">
+            Descargar DS4 Lite
+        </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="inicio">
+        <div class="hero-container">
+            <!-- Texto -->
+            <div class="hero-text">
+                <div class="hero-badges">
+                    <div class="badge badge-blink">
+                        <i></i> v2.4.1 DISPONIBLE
+                    </div>
+                    <div class="badge">
+                        <i></i> Windows 10/11
+                    </div>
+                </div>
+                <h1>DS4 ULTIMATE <br><span>LITE VERSION</span></h1>
+                <p>La evolución definitiva para tu control. Experimenta la precisión absoluta con WRUNKS LITE: detección por color de alto rendimiento y emulación de hardware fluida, sin complicaciones.</p>
+                <div class="hero-actions">
+                    <button class="btn-download btn-shine" style="padding: 18px 44px; font-size: 1.1rem;" onclick="triggerDownload()">
+                        ⬇ DESCARGAR WRUNKS LITE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Imagen mujer galaxia con parallax -->
+            <div class="hero-visual">
+                <img src="mujer_galaxia.png" alt="WRUNKS LITE — DS4 Ultimate Lite" class="galaxy-image" id="galaxyImg">
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN PROTOCOLO — Matrix bg + terminal -->
+    <section class="matrix-section" id="protocolo">
+        <div class="matrix-bg"></div>
+        <div class="matrix-overlay"></div>
+        <div class="matrix-content">
+            <h2>PROTOCOLO ACTIVO</h2>
+            <p>La arquitectura de DS4 Lite se ejecuta en un entorno optimizado. Inyección de bajo nivel, latencia reducida al mínimo y un sistema de detección diseñado para el máximo rendimiento en tus partidas.</p>
+
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="terminal-title">DS4_CORE // v2.4.1</div>
+                </div>
+                <div class="terminal-body" id="terminalOutput">
+                    <!-- Código se inyecta por JS -->
+                </div>
+                <div class="terminal-cursor"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="features-grid-container">
+            <div class="section-header">
+                <h2>CAPACIDADES DEL PROTOCOLO</h2>
+                <p>Cada módulo de WRUNKS LITE está optimizado para ofrecerte ventaja competitiva real en cada partida.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" scroll-reveal>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>Respuesta Instantánea</h3>
+                    <p>Comunicación directa y fluida. Olvídate de los delays, siente cada movimiento de tu mando en tiempo real con DS4 Ultimate Lite.</p>
+                </div>
+
+                <div class="feature-card" scroll-reveal>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h3>Detección Perfecta</h3>
+                    <p>Algoritmo avanzado de escaneo de píxeles con tolerancia ajustable. WRUNKS Lite se adapta a cualquier entorno visual para darte la ventaja.</p>
+                </div>
+
+                <div class="feature-card" scroll-reveal>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Máxima Estabilidad</h3>
+                    <p>Emulación de hardware y ofuscación para mantener tu juego estable. Diseñado para que te concentres solo en ganar.</p>
+                </div>
+
+                <div class="feature-card" scroll-reveal>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l-1-8z"/></svg>
+                    </div>
+                    <h3>Protección Avanzada</h3>
+                    <p>Sistemas de ocultación y gestión de firma para operar sin interferencias. Tu sesión permanece segura en todo momento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS — Contador animado -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item" scroll-reveal>
+                <div class="stat-number" data-target="1000" data-suffix="Hz">0</div>
+                <div class="stat-label">Frecuencia de sondeo</div>
+            </div>
+            <div class="stat-item" scroll-reveal>
+                <div class="stat-number" data-target="0" data-suffix="ms">0</div>
+                <div class="stat-label">Lag detectado</div>
+            </div>
+            <div class="stat-item" scroll-reveal>
+                <div class="stat-number" data-target="10000" data-suffix="+">0</div>
+                <div class="stat-label">Usuarios activos</div>
+            </div>
+            <div class="stat-item" scroll-reveal>
+                <div class="stat-number" data-target="99.9" data-suffix="%">0</div>
+                <div class="stat-label">Estabilidad del sistema</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta" id="cta">
+        <div class="cta-box">
+            <h2>¿Listo para el Siguiente Nivel?</h2>
+            <p>Descarga el paquete oficial de DS4 Lite y lleva tu control al límite. Compatible con todos los sistemas modernos.</p>
+            <button class="btn-huge btn-shine" onclick="triggerDownload()">
+                ⬇ DESCARGAR WRUNKS LITE
+            </button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 WRUNKS LITE — DS4 ULTIMATE LITE. Todos los derechos reservados.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; color: #666;">Nota: Al ser un software de la comunidad, Windows Defender puede alertar un falso positivo. Añade una exclusión en tu antivirus.</p>
+    </footer>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer">
+        <div class="toast" id="downloadToast">Iniciando descarga...</div>
+    </div>
+
+    <script>
+        // ============================================================
+        // CONSTANTES
+        // ============================================================
+        const MEDIAFIRE_URL = 'https://www.mediafire.com/?87kdzesp9acgio1';
+
+        // ============================================================
+        // NAVEGACIÓN — Oscurecer al hacer scroll
+        // ============================================================
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================================
+        // PARALLAX — Imagen mujer galaxia (se mueve opuesta al scroll)
+        // ============================================================
+        const galaxyImg = document.getElementById('galaxyImg');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            // Solo aplica parallax mientras el hero esté visible (aprox. primer 100vh)
+            if (scrollY < window.innerHeight) {
+                const offset = scrollY * 0.35;
+                galaxyImg.style.transform = `translateY(${offset}px)`;
+            }
+        });
+
+        // ============================================================
+        // SCROLL REVEAL — Elementos aparecen desde abajo (fade-up)
+        // ============================================================
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -60px 0px'
+        });
+
+        document.querySelectorAll('[scroll-reveal]').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // ============================================================
+        // TERMINAL — Simulación de código en tiempo real
+        // ============================================================
+        const terminalLines = [
+            { text: '[DS4_CORE] Inicializando módulos de bajo nivel...', type: '' },
+            { text: '[OK]   Controlador DS4 detectado: puerto virtual v2.4.1', type: 'green' },
+            { text: '[OK]   Detección por color: umbral calibrado (tolerancia ±3%)', type: 'green' },
+            { text: '[OK]   Emulación de hardware: firma enmascarada activa', type: 'green' },
+            { text: '[OK]   Latencia de entrada: 0 ms estable', type: 'green' },
+            { text: '[OK]   Protocolo de inyección: listo', type: 'green' },
+            { text: '[SYSTEM] Todos los subsistemas operativos.', type: 'accent' },
+            { text: '> ds4_ultimate_lite --mode=performance --start', type: '' },
+        ];
+
+        const terminalOutput = document.getElementById('terminalOutput');
+        let lineIndex = 0;
+
+        function typeTerminalLine() {
+            if (lineIndex >= terminalLines.length) return;
+            const line = terminalLines[lineIndex];
+            const div = document.createElement('div');
+            div.className = 'terminal-line ' + line.type;
+            div.textContent = line.text;
+            terminalOutput.appendChild(div);
+            lineIndex++;
+            // Siguiente línea con pequeño retraso aleatorio
+            setTimeout(typeTerminalLine, 400 + Math.random() * 600);
+        }
+
+        // Iniciar terminal cuando la sección protocolo entre en pantalla
+        const terminalObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    typeTerminalLine();
+                    terminalObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        const matrixSection = document.querySelector('.matrix-section');
+        if (matrixSection) {
+            terminalObserver.observe(matrixSection);
+        }
+
+        // ============================================================
+        // CONTADOR ANIMADO — Cuenta desde 0 hasta el valor real al entrar
+        // ============================================================
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numberEl = entry.target.querySelector('.stat-number');
+                    if (numberEl && !numberEl.classList.contains('counted')) {
+                        numberEl.classList.add('counted');
+                        animateCounter(numberEl);
+                    }
+                    statObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.stat-item').forEach(item => {
+            statObserver.observe(item);
+        });
+
+        function animateCounter(el) {
+            const target = parseFloat(el.getAttribute('data-target'));
+            const suffix = el.getAttribute('data-suffix') || '';
+            const duration = 1600; // ms
+            const start = performance.now();
+
+            function update(now) {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                // Easing suave (ease-out cubic)
+                const ease = 1 - Math.pow(1 - progress, 3);
+                const current = target * ease;
+
+                if (target === Math.floor(target)) {
+                    el.textContent = Math.floor(current) + suffix;
+                } else {
+                    el.textContent = current.toFixed(1) + suffix;
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    el.textContent = target.toLocaleString() + suffix;
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        // ============================================================
+        // DESCARGA — Toast + enlace MediaFire
+        // ============================================================
+        function triggerDownload() {
+            showToast('Iniciando descarga...');
+            setTimeout(() => {
+                window.open(MEDIAFIRE_URL, '_blank');
+            }, 600);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('downloadToast');
+            const container = document.getElementById('toastContainer');
+            toast.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ============================================================
+        // INICIALIZACIÓN
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Asegurar que el nav tenga estado inicial correcto
+            if (window.scrollY > 60) {
+                nav.classList.add('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
