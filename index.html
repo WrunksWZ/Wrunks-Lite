@@ -1,198 +1,86 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WRUNKS LITE | Software Premium</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="galaxy.ico">
-    <!-- Fuentes de Google -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="WRUNKS LITE MATRIX VIP. Herramientas de control para Windows con detección de color. Descarga gratuita.">
+<title>WRUNKS LITE — MATRIX VIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090d;--panel:#101116;--panel2:#15161d;--line:rgba(255,255,255,.09);--text:#f4f4f6;--muted:#92939e;--red:#e52b42;--red2:#ff465b;--green:#75e0a0;--max:1240px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(var(--max),calc(100% - 44px));margin:auto}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#ff6575;font-size:11px;font-weight:800;letter-spacing:2.3px;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:1px;background:var(--red)}.section{padding:104px 0}.section-head{max-width:700px;margin-bottom:42px}.section-head h2{font:800 clamp(38px,5vw,60px)/.98 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:14px 0}.section-head p{color:var(--muted);margin:14px 0 0;font-size:15px}.topline{height:3px;background:linear-gradient(90deg,transparent,var(--red),#ff8390,transparent)}
+header{height:78px;position:sticky;top:0;z-index:20;background:rgba(8,9,13,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.4px}.brand-mark{width:39px;height:39px;display:grid;place-items:center;background:linear-gradient(145deg,#ff5267,#9e1025);clip-path:polygon(0 0,100% 0,100% 75%,72% 100%,0 100%);font:900 22px "Barlow Condensed";box-shadow:0 8px 30px #e52b4230}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:-4px}.nav-links{display:flex;gap:30px;align-items:center}.nav-links a{font-size:12px;color:#b8b8c1;font-weight:700;transition:.2s}.nav-links a:hover{color:white}.nav-actions{display:flex;align-items:center;gap:12px}.nav-download,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font-size:12px;font-weight:800;letter-spacing:.5px;padding:14px 20px;border-radius:5px;transition:.2s}.nav-download,.btn-primary{background:linear-gradient(110deg,#ee334b,#b91730);color:white;box-shadow:0 10px 30px #e52b4228}.nav-download:hover,.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px #e52b4245}.btn-ghost{border:1px solid var(--line);background:#ffffff08;color:#eee}.btn-ghost:hover{background:#ffffff12;border-color:#ffffff28}.menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:5px;padding:8px 10px}
+.hero{position:relative;min-height:690px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 77% 42%,#6e14231c,transparent 38%),linear-gradient(180deg,#0a0a0f,#09090d)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:55px 55px;mask-image:linear-gradient(90deg,black,transparent 90%)}.hero:after{content:"";position:absolute;width:500px;height:500px;border:1px solid #e52b421f;border-radius:50%;right:5%;top:10%;box-shadow:0 0 0 55px #e52b4208,0 0 0 110px #e52b4205}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;padding:80px 0}.hero-copy h1{font:900 clamp(66px,9vw,112px)/.82 "Barlow Condensed",sans-serif;letter-spacing:-2px;text-transform:uppercase;margin:24px 0}.hero-copy h1 span{display:block;color:var(--red);text-shadow:0 0 35px #e52b4230}.hero-copy>p{max-width:560px;color:#a6a6b0;font-size:16px;line-height:1.9}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 28px}.hero-meta{display:flex;gap:22px;flex-wrap:wrap;color:#a5a5ae;font-size:11px;font-weight:700}.hero-meta span{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #75e0a0}
+.product-visual{position:relative;min-height:470px;display:grid;place-items:center}.orb{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#e52b4226,transparent 68%);filter:blur(8px)}.app-window{position:relative;width:min(100%,470px);background:#101116;border:1px solid #ffffff20;border-radius:12px;overflow:hidden;box-shadow:0 35px 100px #000b,0 0 65px #e52b4214;transform:perspective(1100px) rotateY(-7deg) rotateX(2deg)}.app-top{height:43px;background:#191a21;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 15px;gap:7px}.app-top i{width:7px;height:7px;border-radius:50%;background:#555}.app-top b{font-size:9px;letter-spacing:1.5px;margin-left:9px;color:#d5d5dc}.app-content{padding:20px}.app-label{font-size:9px;letter-spacing:2px;color:#e85a6a;font-weight:800}.app-title{font:800 34px "Barlow Condensed";margin:4px 0 15px}.app-status{display:flex;justify-content:space-between;align-items:center;background:#171920;border:1px solid var(--line);padding:12px;border-radius:6px;font-size:10px}.online{color:var(--green);font-weight:800}.app-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}.app-tile{background:#171920;border:1px solid var(--line);border-radius:6px;padding:14px;min-height:90px}.app-tile small{display:block;color:#92939e;font-size:9px;letter-spacing:1px}.app-tile strong{display:block;font:700 22px "Barlow Condensed";margin-top:6px}.app-slider{height:4px;background:#33343b;border-radius:4px;margin-top:13px;position:relative}.app-slider:after{content:"";position:absolute;left:64%;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--red)}.app-footer{margin-top:12px;padding:12px;background:#231218;border:1px solid #e52b4235;border-radius:6px;display:flex;justify-content:space-between;color:#ff8b98;font-size:9px;font-weight:800;letter-spacing:1px}
+.stats{border-block:1px solid var(--line);background:#0d0e13}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}.stat{padding:27px 20px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font:800 30px "Barlow Condensed";display:block}.stat span{font-size:10px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}
+.features{background:linear-gradient(180deg,#0b0c11,#0e0f14)}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:linear-gradient(145deg,#15161d,#101116);border:1px solid var(--line);padding:28px;border-radius:8px;min-height:220px;transition:.25s}.feature:hover{transform:translateY(-5px);border-color:#e52b4260}.feature-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:8px;background:#e52b4218;color:#ff6879;font-size:20px;margin-bottom:20px}.feature h3{font:700 25px "Barlow Condensed";text-transform:uppercase;margin:0 0 8px}.feature p{font-size:13px;color:var(--muted);margin:0;line-height:1.8}
+.product-section{background:#090a0e}.product-card{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;padding:38px;background:linear-gradient(125deg,#17131a,#101116 65%);border:1px solid #e52b4238;border-radius:10px;overflow:hidden;position:relative}.product-card:after{content:"WRUNKS";position:absolute;right:-20px;bottom:-80px;font:900 180px "Barlow Condensed";color:#ffffff04;pointer-events:none}.product-info{position:relative;z-index:1}.product-info h3{font:900 56px/.9 "Barlow Condensed";margin:12px 0;text-transform:uppercase}.product-info h3 span{color:var(--red)}.product-info p{color:var(--muted);font-size:14px;max-width:600px}.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tag{font-size:9px;letter-spacing:1px;font-weight:800;padding:7px 10px;background:#ffffff09;border:1px solid var(--line);border-radius:3px;color:#c5c5cc}.product-action{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;z-index:1;border-left:1px solid var(--line);padding-left:35px}.free-label{font:900 56px "Barlow Condensed";color:var(--green)}.product-action small{color:var(--muted);font-size:11px;margin-bottom:20px}.product-action .btn{min-width:210px}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.spec{padding:18px;background:#111218;border:1px solid var(--line);border-radius:6px}.spec small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.3px;text-transform:uppercase}.spec b{font-size:13px;display:block;margin-top:5px}
+.showcase{background:#101116}.show-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.show-panel{min-height:260px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#1b1118,#111218);padding:28px;position:relative;overflow:hidden}.show-panel.large{min-height:390px}.show-panel h3{font:800 32px "Barlow Condensed";text-transform:uppercase;margin:0 0 7px}.show-panel p{color:var(--muted);font-size:13px;max-width:390px}.visual-lines{position:absolute;left:28px;right:28px;bottom:28px;height:100px;display:flex;align-items:end;gap:8px;opacity:.7}.visual-lines i{flex:1;background:linear-gradient(0deg,#a71931,#ed5264);height:var(--h);border-radius:3px 3px 0 0}.show-side{display:grid;gap:16px}.show-side .show-panel{min-height:187px}.show-watermark{position:absolute;right:20px;bottom:-35px;font:900 120px "Barlow Condensed";color:#ffffff08}
+.install{background:#0b0c11}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}.step{padding:25px;border:1px solid var(--line);border-radius:7px;background:#111218;counter-increment:step}.step:before{content:"0" counter(step);font:900 38px "Barlow Condensed";color:var(--red)}.step h3{font:700 24px "Barlow Condensed";text-transform:uppercase;margin:7px 0}.step p{font-size:12px;color:var(--muted);margin:0}.notice{margin-top:20px;padding:17px 20px;border-left:3px solid var(--red);background:#e52b420c;color:#bcbcc5;font-size:12px}
+.status-panel{display:grid;grid-template-columns:1fr 1fr;gap:20px}.status-box{padding:27px;background:#111218;border:1px solid var(--line);border-radius:8px}.status-line{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.status-line:last-child{border:0}.status-line span{color:var(--muted)}.status-line b{font-size:11px}.good{color:var(--green)}
+.faq{background:#101116}.faq-list{max-width:850px}.faq-item{border-bottom:1px solid var(--line)}.faq-q{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:20px 0;background:none;border:0;color:white;font-weight:700;cursor:pointer}.faq-q span:last-child{color:var(--red);font-size:20px}.faq-a{display:none;padding:0 30px 20px 0;color:var(--muted);font-size:13px}.faq-item.open .faq-a{display:block}.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+.cta{padding:80px 0;background:radial-gradient(ellipse at center,#8f15251f,transparent 65%),#0a0b10;border-block:1px solid var(--line);text-align:center}.cta h2{font:900 clamp(45px,7vw,78px)/.9 "Barlow Condensed";text-transform:uppercase;margin:15px 0}.cta h2 span{color:var(--red)}.cta p{color:var(--muted);max-width:600px;margin:15px auto 25px;font-size:14px}.cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+footer{padding:35px 0;background:#08090d}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-copy{color:#777984;font-size:10px}.footer-links{display:flex;gap:20px}.footer-links a{color:#999aa3;font-size:10px}.footer-links a:hover{color:white}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#191a21;border:1px solid #ffffff22;color:white;padding:12px 18px;border-radius:6px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.nav-links{gap:16px}.hero-grid{grid-template-columns:1fr;gap:15px}.hero{min-height:auto}.hero-copy{padding-top:35px}.product-visual{min-height:390px}.feature-grid{grid-template-columns:repeat(2,1fr)}.product-card{grid-template-columns:1fr}.product-action{border-left:0;border-top:1px solid var(--line);padding:25px 0 0}.show-grid{grid-template-columns:1fr}.show-side{grid-template-columns:1fr 1fr}.spec-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.container{width:min(100% - 30px,var(--max))}.section{padding:72px 0}header{height:68px}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px;background:#101116;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.active{display:flex}.nav-download{padding:11px 13px;font-size:10px}.menu-toggle{display:block}.hero-copy h1{font-size:72px}.hero-copy>p{font-size:14px}.hero-grid{padding:55px 0}.product-visual{min-height:340px}.app-window{transform:none}.app-content{padding:14px}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.feature-grid{grid-template-columns:1fr}.feature{min-height:0}.product-card{padding:25px}.product-info h3{font-size:45px}.spec-grid{grid-template-columns:repeat(2,1fr)}.show-side{grid-template-columns:1fr}.show-panel.large{min-height:330px}.steps{grid-template-columns:1fr}.status-panel{grid-template-columns:1fr}.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}.cta{padding:65px 0}}
+</style>
 </head>
 <body>
-
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-box">M</span> WRUNKS LITE
-            </div>
-            <div class="nav-links">
-                <a href="#features">Características</a>
-                <a href="#status">Estado</a>
-                <a href="#tutorial">Instalación</a>
-                <a href="#download" class="btn-nav">DESCARGAR</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- HERO SECTION -->
-    <header class="hero">
-        <div class="hero-bg-grid"></div>
-        <div class="hero-glow"></div>
-        <div class="hero-content">
-            <div class="badge"><span class="dot"></span> SISTEMA ACTUALIZADO V1.0</div>
-            <h1>DOMINA LA PRECISIÓN CON <span class="accent">MATRIX VIP</span></h1>
-            <p class="subtitle">Controlador virtual de alto rendimiento, arquitectura de inyección segura y motor ColorBot optimizado para máxima velocidad. 100% Indetectable.</p>
-            
-            <div class="hero-buttons">
-                <a href="#download" class="btn-main">OBTENER WRUNKS LITE</a>
-                <a href="#features" class="btn-outline">SABER MÁS</a>
-            </div>
-
-            <!-- STATS -->
-            <div class="stats-bar">
-                <div class="stat">
-                    <h3>1000Hz</h3>
-                    <p>Polling Rate</p>
-                </div>
-                <div class="stat">
-                    <h3>&lt;1ms</h3>
-                    <p>Latencia</p>
-                </div>
-                <div class="stat">
-                    <h3>100%</h3>
-                    <p>Seguro</p>
-                </div>
-                <div class="stat">
-                    <h3>0</h3>
-                    <p>Baneos</p>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- FEATURES SECTION -->
-    <section id="features" class="section">
-        <div class="section-header">
-            <h2>NIVEL <span class="accent">PRO</span></h2>
-            <p>Tecnología diseñada para llevar tu aim al siguiente nivel sin comprometer la seguridad.</p>
-        </div>
-        
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="f-icon">⚡</div>
-                <h3>Instalación Automática</h3>
-                <p>El instalador descarga y configura ViGEmBus y HidHide automáticamente. Sin complicaciones para el usuario.</p>
-            </div>
-            <div class="feature-card">
-                <div class="f-icon">🎯</div>
-                <h3>ColorBot Pro</h3>
-                <p>Detección de píxeles a nivel de hardware virtual. Tolerancia de color ajustable en tiempo real para un tracking perfecto.</p>
-            </div>
-            <div class="feature-card">
-                <div class="f-icon">🛡️</div>
-                <h3>Anti-Ban Total</h3>
-                <p>No inyecta código en el juego. Usa APIs nativas de Windows y emulación de hardware para pasar desapercibido.</p>
-            </div>
-            <div class="feature-card">
-                <div class="f-icon">🎮</div>
-                <h3>Multi-Mando</h3>
-                <p>Convierte cualquier mando de PS4, PS5 o Xbox en un mando virtual DS4 con 1000Hz de respuesta.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- STATUS SECTION -->
-    <section id="status" class="section dark-bg">
-        <div class="section-header">
-            <h2>ESTADO DEL <span class="accent">SISTEMA</span></h2>
-            <p>Monitoreo en tiempo real de nuestros servidores y versiones.</p>
-        </div>
-        <div class="status-container">
-            <div class="status-card">
-                <div class="status-header">
-                    <span class="version">v1.0</span>
-                    <span class="status-badge online">ONLINE</span>
-                </div>
-                <h4>WRUNKS LITE</h4>
-                <p class="update">Actualizado: Dic 2026</p>
-                <div class="status-bar"><div class="fill"></div></div>
-            </div>
-            <div class="status-card">
-                <div class="status-header">
-                    <span class="version">Driver</span>
-                    <span class="status-badge online">ONLINE</span>
-                </div>
-                <h4>ViGEmBus</h4>
-                <p class="update">Actualizado: Estable</p>
-                <div class="status-bar"><div class="fill"></div></div>
-            </div>
-            <div class="status-card">
-                <div class="status-header">
-                    <span class="version">Driver</span>
-                    <span class="status-badge online">ONLINE</span>
-                </div>
-                <h4>HidHide</h4>
-                <p class="update">Actualizado: Estable</p>
-                <div class="status-bar"><div class="fill"></div></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TUTORIAL SECTION -->
-    <section id="tutorial" class="section">
-        <div class="section-header">
-            <h2>GUÍA DE <span class="accent">INSTALACIÓN</span></h2>
-            <p>Listo para jugar en menos de 2 minutos.</p>
-        </div>
-        <div class="steps-container">
-            <div class="step-item">
-                <div class="step-num">01</div>
-                <div class="step-content">
-                    <h4>Descarga el archivo</h4>
-                    <p>Haz clic en el botón de descarga principal. El archivo ZIP pesa 477 MB.</p>
-                </div>
-            </div>
-            <div class="step-item">
-                <div class="step-num">02</div>
-                <div class="step-content">
-                    <h4>Extrae el contenido</h4>
-                    <p>Usa WinRAR o 7-Zip para descomprimir el archivo en una carpeta de tu PC.</p>
-                </div>
-            </div>
-            <div class="step-item">
-                <div class="step-num">03</div>
-                <div class="step-content">
-                    <h4>Ejecuta el Instalador</h4>
-                    <p>Clic derecho en <strong>Instalar_WRUNKS_LITE.bat</strong> -> "Ejecutar como administrador". Espera a que diga COMPLETED.</p>
-                </div>
-            </div>
-            <div class="step-item">
-                <div class="step-num">04</div>
-                <div class="step-content">
-                    <h4>Inicia DS4Windows</h4>
-                    <p>Abre DS4Windows.exe, configura tu perfil ColorBot y disfruta del aim perfecto.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- DOWNLOAD SECTION (CTA FINAL) -->
-    <section id="download" class="cta-section">
-        <div class="cta-box">
-            <h2>¿LISTO PARA <span class="accent">DOMINAR</span>?</h2>
-            <p>Descarga ahora mismo la versión MATRIX VIP completamente gratis.</p>
-            <button onclick="descargarApp()" class="btn-main pulse" id="btnDescarga">
-                ⬇ DESCARGAR WRUNKS LITE (477MB)
-            </button>
-            <div id="estadoDescarga" class="status-text">Alojado de forma segura. Requiere Windows 10/11.</div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo"><span class="logo-box">M</span> WRUNKS LITE</div>
-            <div class="warning-box">
-                <strong>⚠️ Aviso de Seguridad:</strong> Al ser una herramienta de la comunidad sin firma digital comercial (como la mayoría de modificaciones), Windows Defender puede alertar de un falso positivo. Haz clic en "Más información" -> "Ejecutar de todas formas". Es 100% seguro.
-            </div>
-            <p class="copyright">© 2026 MATRIX VIP. Creado con ❤️ para la comunidad. Totalmente gratis.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<div class="topline"></div>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#inicio"><span class="brand-mark">W</span><span>WRUNKS LITE<small>MATRIX VIP</small></span></a>
+  <nav class="nav-links" id="navLinks"><a href="#producto">PRODUCTO</a><a href="#funciones">FUNCIONES</a><a href="#showcase">SHOWCASE</a><a href="#instalacion">INSTALACIÓN</a><a href="#soporte">SOPORTE</a></nav>
+  <div class="nav-actions"><a class="nav-download download-link" href="https://download948.mediafire.com/oln4jektlzmgHCu6ytpqpeo4s4p7utK5ct_c2vlCxhD0qwm9ubAnXIof7-b0937433-B1AuCYIYj0SpLiJc6VRd_qCWJ37bW4OPoQKGFZzP-EdFGvevxun8RAh3uLA3ua3G1fS1sum6janbs9meikOmK_UlRXx2SCpLtVvM5qA/87kdzesp9acgio1/WRUNKS_LITE.zip" download="WRUNKS_LITE.zip">↓ DESCARGAR</a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button></div>
+ </div>
+</header>
+<main>
+<section class="hero" id="inicio"><div class="container hero-grid">
+ <div class="hero-copy"><div class="eyebrow">CONTROL • PRECISIÓN • PERSONALIZACIÓN</div><h1>WRUNKS <span>LITE.</span></h1><p>Una experiencia de control para Windows con herramientas de personalización y detección de color. Una interfaz directa, configuración accesible y descarga gratuita.</p>
+  <div class="hero-buttons"><a class="btn btn-primary download-link" href="https://download948.mediafire.com/oln4jektlzmgHCu6ytpqpeo4s4p7utK5ct_c2vlCxhD0qwm9ubAnXIof7-b0937433-B1AuCYIYj0SpLiJc6VRd_qCWJ37bW4OPoQKGFZzP-EdFGvevxun8RAh3uLA3ua3G1fS1sum6janbs9meikOmK_UlRXx2SCpLtVvM5qA/87kdzesp9acgio1/WRUNKS_LITE.zip" download="WRUNKS_LITE.zip">↓ DESCARGAR GRATIS</a><a class="btn btn-ghost" href="#producto">EXPLORAR SOFTWARE →</a></div>
+  <div class="hero-meta"><span><i class="dot"></i> DESCARGA DISPONIBLE</span><span>WINDOWS</span><span>ARCHIVO ZIP</span></div>
+ </div>
+ <div class="product-visual"><div class="orb"></div><div class="app-window"><div class="app-top"><i></i><i></i><i></i><b>WRUNKS LITE / MATRIX VIP</b></div><div class="app-content"><div class="app-label">CONTROL CENTER</div><div class="app-title">MATRIX VIP</div><div class="app-status"><span>COLOR DETECTION ENGINE</span><b class="online">● ACTIVE</b></div><div class="app-layout"><div class="app-tile"><small>DETECTION MODE</small><strong>COLOR</strong><div class="app-slider"></div></div><div class="app-tile"><small>PROFILE</small><strong>DEFAULT</strong><div class="app-slider"></div></div><div class="app-tile"><small>CONFIGURATION</small><strong>MANUAL</strong></div><div class="app-tile"><small>PLATFORM</small><strong>WINDOWS</strong></div></div><div class="app-footer"><span>WRUNKS SYSTEM</span><span>READY FOR USE</span></div></div></div></div>
+</div></section>
+<div class="stats"><div class="container stats-grid"><div class="stat"><strong>100%</strong><span>Gratis</span></div><div class="stat"><strong>COLOR</strong><span>Motor de detección</span></div><div class="stat"><strong>WINDOWS</strong><span>Plataforma</span></div><div class="stat"><strong>ZIP</strong><span>Formato de descarga</span></div></div></div>
+<section class="section features" id="funciones"><div class="container"><div class="section-head"><div class="eyebrow">DISEÑADO PARA SER DIRECTO</div><h2>Todo lo esencial.<br><span style="color:var(--red)">Sin complicaciones.</span></h2><p>WRUNKS LITE reúne sus herramientas en una experiencia enfocada en la configuración y el control. Estas son algunas de sus características principales.</p></div>
+<div class="feature-grid">
+ <article class="feature"><div class="feature-icon">◎</div><h3>Detección por color</h3><p>Motor de detección basado en color. No utiliza modelos de inteligencia artificial ni requiere CUDA u ONNX.</p></article>
+ <article class="feature"><div class="feature-icon">⌘</div><h3>Control configurable</h3><p>Accede a las opciones disponibles en la aplicación y ajusta el comportamiento según tu configuración.</p></article>
+ <article class="feature"><div class="feature-icon">▣</div><h3>Interfaz integrada</h3><p>Herramientas reunidas en una misma aplicación para que no tengas que navegar entre programas separados.</p></article>
+ <article class="feature"><div class="feature-icon">◈</div><h3>Perfiles</h3><p>Organiza tus ajustes mediante las opciones de perfiles disponibles en tu versión.</p></article>
+ <article class="feature"><div class="feature-icon">⌁</div><h3>Enfoque ligero</h3><p>Sin dependencias de IA, ONNX Runtime, CUDA ni cuDNN para el sistema de detección por color.</p></article>
+ <article class="feature"><div class="feature-icon">↧</div><h3>Acceso gratuito</h3><p>Descarga el paquete WRUNKS LITE en ZIP y sigue los pasos de instalación incluidos.</p></article>
+</div></div></section>
+<section class="section product-section" id="producto"><div class="container"><div class="section-head"><div class="eyebrow">EL SOFTWARE</div><h2>Conoce WRUNKS LITE</h2><p>Una edición MATRIX VIP pensada para quienes buscan una solución de control y detección de color en Windows.</p></div>
+<div class="product-card"><div class="product-info"><div class="eyebrow">MATRIX VIP EDITION</div><h3>WRUNKS <span>LITE</span></h3><p>Paquete de software para Windows. Incluye la aplicación y los archivos distribuidos dentro del ZIP. Descarga el paquete completo y extrae su contenido antes de ejecutarlo.</p><div class="tag-row"><span class="tag">COLOR DETECTION</span><span class="tag">WINDOWS</span><span class="tag">ZIP PACKAGE</span><span class="tag">FREE ACCESS</span></div><a class="btn btn-primary download-link" href="https://download948.mediafire.com/oln4jektlzmgHCu6ytpqpeo4s4p7utK5ct_c2vlCxhD0qwm9ubAnXIof7-b0937433-B1AuCYIYj0SpLiJc6VRd_qCWJ37bW4OPoQKGFZzP-EdFGvevxun8RAh3uLA3ua3G1fS1sum6janbs9meikOmK_UlRXx2SCpLtVvM5qA/87kdzesp9acgio1/WRUNKS_LITE.zip" download="WRUNKS_LITE.zip">↓ DESCARGAR PAQUETE</a></div><div class="product-action"><div class="free-label">$0</div><small>PRECIO DE DESCARGA · GRATIS</small><a class="btn btn-primary download-link" href="https://download948.mediafire.com/oln4jektlzmgHCu6ytpqpeo4s4p7utK5ct_c2vlCxhD0qwm9ubAnXIof7-b0937433-B1AuCYIYj0SpLiJc6VRd_qCWJ37bW4OPoQKGFZzP-EdFGvevxun8RAh3uLA3ua3G1fS1sum6janbs9meikOmK_UlRXx2SCpLtVvM5qA/87kdzesp9acgio1/WRUNKS_LITE.zip" download="WRUNKS_LITE.zip">INICIAR DESCARGA ↓</a><p style="font-size:10px;margin-top:13px">Archivo: WRUNKS_LITE.zip</p></div></div>
+<div class="spec-grid"><div class="spec"><small>Sistema</small><b>Windows</b></div><div class="spec"><small>Distribución</small><b>Archivo ZIP</b></div><div class="spec"><small>Detección</small><b>Por color</b></div><div class="spec"><small>Licencia</small><b>Descarga gratuita</b></div></div>
+</div></section>
+<section class="section showcase" id="showcase"><div class="container"><div class="section-head"><div class="eyebrow">DENTRO DE MATRIX VIP</div><h2>Una experiencia enfocada.</h2><p>Un vistazo conceptual a la identidad visual de WRUNKS LITE. Los paneles de esta sección son ilustrativos y no reemplazan capturas reales del programa.</p></div>
+<div class="show-grid"><div class="show-panel large"><div class="eyebrow">01 / CONTROL CENTER</div><h3>Tu configuración, a tu manera.</h3><p>Accede a las herramientas principales y mantén tus ajustes organizados desde una sola interfaz.</p><div class="visual-lines"><i style="--h:32%"></i><i style="--h:52%"></i><i style="--h:41%"></i><i style="--h:78%"></i><i style="--h:61%"></i><i style="--h:90%"></i><i style="--h:70%"></i><i style="--h:100%"></i><i style="--h:82%"></i><i style="--h:60%"></i><i style="--h:74%"></i><i style="--h:45%"></i></div><div class="show-watermark">MATRIX</div></div><div class="show-side"><div class="show-panel"><div class="eyebrow">02 / COLOR ENGINE</div><h3>Detección por color</h3><p>Un motor basado en análisis de color, sin modelos ONNX.</p><div class="show-watermark">COLOR</div></div><div class="show-panel"><div class="eyebrow">03 / WINDOWS</div><h3>Instalación guiada</h3><p>Descarga, extrae los archivos y sigue las instrucciones del paquete.</p><div class="show-watermark">WIN</div></div></div></div>
+</div></section>
+<section class="section install" id="instalacion"><div class="container"><div class="section-head"><div class="eyebrow">EMPIEZA EN MINUTOS</div><h2>Instalación sencilla.</h2><p>Sigue estos pasos para preparar el paquete descargado en tu PC.</p></div><div class="steps"><article class="step"><h3>Descarga el ZIP</h3><p>Haz clic en cualquiera de los botones de descarga. El archivo WRUNKS_LITE.zip comenzará a descargarse.</p></article><article class="step"><h3>Extrae el contenido</h3><p>Cuando termine la descarga, haz clic derecho sobre el ZIP y selecciona “Extraer todo”.</p></article><article class="step"><h3>Ejecuta la aplicación</h3><p>Abre la carpeta extraída y ejecuta DS4Windows o el instalador incluido, siguiendo las instrucciones del paquete.</p></article></div><div class="notice">Importante: si el paquete incluye un instalador BAT, ejecútalo como administrador y espera a que termine. El instalador no abre DS4Windows automáticamente; puedes iniciarlo manualmente después.</div></div></section>
+<section class="section" id="estado"><div class="container"><div class="section-head"><div class="eyebrow">INFORMACIÓN DEL PAQUETE</div><h2>Detalles y compatibilidad.</h2><p>Información general de la distribución disponible para descarga.</p></div><div class="status-panel"><div class="status-box"><div class="eyebrow">ARCHIVO</div><div class="status-line"><span>Nombre</span><b>WRUNKS_LITE.zip</b></div><div class="status-line"><span>Formato</span><b>ZIP comprimido</b></div><div class="status-line"><span>Distribución</span><b>MediaFire</b></div><div class="status-line"><span>Acceso</span><b class="good">GRATUITO</b></div></div><div class="status-box"><div class="eyebrow">REQUISITOS / MOTOR</div><div class="status-line"><span>Plataforma</span><b>Windows</b></div><div class="status-line"><span>Detección</span><b>Color</b></div><div class="status-line"><span>ONNX / CUDA</span><b>NO REQUERIDO</b></div><div class="status-line"><span>CuDNN</span><b>NO REQUERIDO</b></div></div></div></div></section>
+<section class="section faq" id="soporte"><div class="container"><div class="section-head"><div class="eyebrow">CENTRO DE AYUDA</div><h2>Preguntas frecuentes.</h2><p>Respuestas rápidas antes de instalar WRUNKS LITE.</p></div><div class="faq-list">
+<div class="faq-item"><button class="faq-q"><span>¿WRUNKS LITE es gratis?</span><span>+</span></button><div class="faq-a">Sí. El paquete WRUNKS LITE se ofrece para descarga gratuita desde el enlace oficial de MediaFire.</div></div>
+<div class="faq-item"><button class="faq-q"><span>¿Necesito CUDA, cuDNN u ONNX?</span><span>+</span></button><div class="faq-a">No. El Colorbot de WRUNKS LITE utiliza detección por color y no necesita IA, ONNX Runtime, CUDA ni cuDNN.</div></div>
+<div class="faq-item"><button class="faq-q"><span>¿Qué hago después de descargar?</span><span>+</span></button><div class="faq-a">Extrae el archivo ZIP. Después, abre la carpeta extraída y sigue las instrucciones incluidas en el paquete.</div></div>
+<div class="faq-item"><button class="faq-q"><span>¿La página abre otra pestaña al descargar?</span><span>+</span></button><div class="faq-a">Los botones apuntan al archivo de descarga de MediaFire, no a la página de presentación del archivo. El navegador puede mostrar su aviso habitual de descarga.</div></div>
+<div class="faq-item"><button class="faq-q"><span>¿La descarga no comienza?</span><span>+</span></button><div class="faq-a">Comprueba que tu navegador no esté bloqueando descargas y vuelve a intentarlo. Los enlaces directos de MediaFire pueden cambiar; si el enlace caduca, será necesario actualizarlo desde MediaFire.</div></div>
+</div></div></section>
+<section class="cta"><div class="container"><div class="eyebrow">MATRIX VIP / WRUNKS LITE</div><h2>¿Listo para <span>empezar?</span></h2><p>Descarga el paquete gratuito, extrae los archivos y configura tu experiencia en Windows.</p><div class="cta-actions"><a class="btn btn-primary download-link" href="https://download948.mediafire.com/oln4jektlzmgHCu6ytpqpeo4s4p7utK5ct_c2vlCxhD0qwm9ubAnXIof7-b0937433-B1AuCYIYj0SpLiJc6VRd_qCWJ37bW4OPoQKGFZzP-EdFGvevxun8RAh3uLA3ua3G1fS1sum6janbs9meikOmK_UlRXx2SCpLtVvM5qA/87kdzesp9acgio1/WRUNKS_LITE.zip" download="WRUNKS_LITE.zip">↓ DESCARGAR WRUNKS LITE</a><a class="btn btn-ghost" href="#instalacion">VER INSTALACIÓN</a></div></div></section>
+</main>
+<footer><div class="container footer-row"><a class="brand" href="#inicio"><span class="brand-mark">W</span><span>WRUNKS LITE<small>MATRIX VIP</small></span></a><div class="footer-copy">© 2026 WRUNKS LITE. Proyecto independiente.</div><div class="footer-links"><a href="#producto">Producto</a><a href="#instalacion">Instalación</a><a href="#soporte">Ayuda</a></div></div></footer>
+<div class="toast" id="toast">Preparando descarga…</div>
+<script>
+const menu=document.getElementById('menuToggle'),nav=document.getElementById('navLinks');
+menu.addEventListener('click',()=>nav.classList.toggle('active'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('active')));
+document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>q.parentElement.classList.toggle('open')));
+document.querySelectorAll('.download-link').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}));
+</script>
+</body></html>
